@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QARZHYSANA | Student Finance</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* FINANCIAL TEST */
+        .finance-test-section { margin-top: 25px; }
+        .finance-test-intro { padding: 20px 0; }
+        .finance-test-intro h3 { margin-bottom: 10px; }
+        .finance-test-intro p { margin-bottom: 20px; color: #777; }
+        .finance-test-progress { margin: 20px 0; }
+        .finance-test-progress .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .finance-question {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 25px 0 20px;
+            line-height: 1.5;
+        }
+        .finance-answers {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .finance-answer {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background: #fff;
+            color: #222;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .finance-answer:hover {
+            border-color: #8b5cf6;
+            background: #f7f3ff;
+        }
+        .finance-answer.selected {
+            border: 2px solid #8b5cf6;
+            background: #f2ecff;
+        }
+        .finance-answer:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+        .finance-test-result { padding: 20px 0; }
+        .finance-score {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        .finance-recommendations {
+            padding-left: 22px;
+            line-height: 1.8;
+        }
+        .finance-test-hidden { display: none !important; }
+        .finance-test-button { margin-top: 10px; }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">Q</span>
+            <div>
+                <h2>QARZHYSANA</h2>
+                <small>STUDENT FINANCE</small>
+            </div>
+        </div>
+
+        <div class="menu-title">МӘЗІР</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">⌂ <span>Басты бет</span></a>
+            <a href="#budget" class="nav-link">₸ <span>Жеке бюджет</span></a>
+            <a href="#transactions" class="nav-link">⇄ <span>Транзакциялар</span></a>
+            <a href="#statistics" class="nav-link">▥ <span>Статистика</span></a>
+            <a href="#savings" class="nav-link">◎ <span>Жинақ мақсаты</span></a>
+            <a href="#financial-test" class="nav-link">📊 <span>Қаржылық тест</span></a>
+            <a href="#assistant" class="nav-link">✧ <span>AI көмекші</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="student-avatar">О</div>
+            <div>
+                <strong>Орынбасар</strong>
+                <small>Narxoz Student</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Қош келдің, Орынбасар! 👋</h1>
+                <p>Қаржыңды бақыла, мақсатыңа жет!</p>
+            </div>
+            <div class="topbar-right">
+                <span class="student-label">🎓 Narxoz Student</span>
+                <button class="notification">♧</button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+            <div class="section-heading">
+                <h2>Қаржылық шолу</h2>
+                <span id="currentDate"></span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card balance">
+                    <div class="stat-top">
+                        <span>Жалпы баланс</span>
+                        <span class="stat-icon">₸</span>
+                    </div>
+                    <h2 id="balance">0 ₸</h2>
+                    <small>Қазіргі қаржылық жағдайың</small>
+                </div>
+
+                <div class="stat-card income">
+                    <div class="stat-top">
+                        <span>Жалпы кіріс</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+                    <h2 id="income">0 ₸</h2>
+                    <small>Барлық түскен қаражат</small>
+                </div>
+
+                <div class="stat-card expense">
+                    <div class="stat-top">
+                        <span>Жалпы шығыс</span>
+                        <span class="stat-icon">↘</span>
+                    </div>
+                    <h2 id="expense">0 ₸</h2>
+                    <small>Барлық жұмсалған қаражат</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONAL BUDGET -->
+        <section id="budget" class="content-card budget-section">
+            <div class="card-heading">
+                <div>
+                    <h2>Жеке бюджет</h2>
+                    <p>Айлық қаржыңды басқар</p>
+                </div>
+                <span class="goal-icon">💰</span>
+            </div>
+
+            <div class="budget-grid">
+                <div class="budget-input">
+                    <label for="monthlyIncome">Айлық табыс (₸)</label>
+                    <input type="number" id="monthlyIncome" placeholder="Мысалы: 150000" min="0">
+                </div>
+                <div class="budget-input">
+                    <label for="monthlyExpense">Айлық шығын (₸)</label>
+                    <input type="number" id="monthlyExpense" placeholder="Мысалы: 50000" min="0">
+                </div>
+                <div class="budget-input">
+                    <label for="monthlySavings">Жинаққа бөлінетін ақша (₸)</label>
+                    <input type="number" id="monthlySavings" placeholder="Мысалы: 30000" min="0">
+                </div>
+            </div>
+
+            <button class="primary-button" id="calculateBudget">Бюджетті есептеу</button>
+
+            <div id="budgetResult" class="budget-result">
+                <div>
+                    <span>Қалған ақша</span>
+                    <h2 id="remainingMoney">0 ₸</h2>
+                </div>
+                <div>
+                    <span>Жинақ үлесі</span>
+                    <h2 id="savingRate">0%</h2>
+                </div>
+                <p id="budgetMessage">Қаржылық жағдайыңды көру үшін мәліметтерді енгіз.</p>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section id="statistics" class="content-card chart-section">
+            <div class="card-heading">
+                <div>
+                    <h2>Қаржы динамикасы</h2>
+                    <p>Кіріс пен шығыс статистикасы</p>
+                </div>
+                <select id="chartPeriod">
+                    <option value="week">Апта</option>
+                    <option value="month">Ай</option>
+                </select>
+            </div>
+            <div class="chart-container">
+                <canvas id="financeChart"></canvas>
+            </div>
+        </section>
+
+        <!-- LOWER GRID -->
+        <div class="lower-grid">
+
+            <!-- TRANSACTIONS -->
+            <section id="transactions" class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Соңғы транзакциялар</h2>
+                        <p>Қаржылық операцияларың</p>
+                    </div>
+                    <button class="text-button" id="showAllTransactions">Барлығы →</button>
+                </div>
+
+                <div id="transactionList" class="transaction-list">
+                    <p class="empty-state">Әзірге транзакциялар жоқ.</p>
+                </div>
+
+                <button class="secondary-button full-button" id="showAllTransactions">
+                    Барлық операцияларды көру
+                </button>
+
+                <dialog id="historyDialog" class="history-dialog">
+                    <div class="history-header">
+                        <div>
+                            <h2>Операциялар тарихы</h2>
+                            <p>Барлық қаржылық операцияларыңыз</p>
+                        </div>
+                        <button type="button" id="closeHistory" class="close-button">✕</button>
+                    </div>
+
+                    <input type="text" id="historySearch" placeholder="Операцияны іздеу...">
+
+                    <select id="historyFilter">
+                        <option value="all">Барлық операциялар</option>
+                        <option value="income">Тек кіріс</option>
+                        <option value="expense">Тек шығыс</option>
+                    </select>
+
+                    <div id="historyList" class="history-list"></div>
+                </dialog>
+
+                <button class="primary-button full-button" id="addTransaction">
+                    + Транзакция қосу
+                </button>
+            </section>
+
+            <!-- SAVINGS GOAL -->
+            <section id="savings" class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Жинақ мақсаты</h2>
+                        <p>Арманыңды жоспарла</p>
+                    </div>
+                    <span class="goal-icon">🎯</span>
+                </div>
+
+                <h3 id="goalName">Toyota Camry 50</h3>
+
+                <div class="progress-info">
+                    <strong id="savedAmount">0 ₸</strong>
+                    <span id="progressPercent">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="savingsProgress"></div>
+                </div>
+
+                <p class="goal-description">
+                    Мақсат: <strong id="goalAmount">7 000 000 ₸</strong>
+                </p>
+
+                <p id="savingsRemaining">Қалғаны: 7 000 000 ₸</p>
+
+                <div class="budget-input">
+                    <label for="goalNameInput">Мақсат атауы</label>
+                    <input type="text" id="goalNameInput" placeholder="Мысалы: Toyota Camry 50" maxlength="50">
+                </div>
+
+                <div class="budget-input">
+                    <label for="goalTargetInput">Қажетті сома (₸)</label>
+                    <input type="number" id="goalTargetInput" min="1" placeholder="7000000">
+                </div>
+
+                <button class="secondary-button full-button" id="saveGoalSettings">
+                    Мақсатты сақтау
+                </button>
+
+                <div class="budget-input">
+                    <label for="savingsContribution">Жинаққа қосу (₸)</label>
+                    <input type="number" id="savingsContribution" min="1" placeholder="Мысалы: 10000">
+                </div>
+
+                <button class="primary-button full-button" id="addSavings">
+                    + Жинаққа ақша қосу
+                </button>
+
+                <p id="savingsMessage"></p>
+            </section>
+        </div>
+
+        <!-- FINANCIAL LITERACY TEST -->
+        <section id="financial-test" class="content-card finance-test-section">
+
+            <div class="card-heading">
+                <div>
+                    <h2>QARZHYSANA CHALLENGE</h2>
+                    <p>Қаржылық ойлау қабілетіңді тексер!</p>
+                </div>
+                <span class="goal-icon">🧠</span>
+            </div>
+
+            <div id="financeTestIntro" class="finance-test-intro">
+                <h3>Сен ақшаңды қаншалықты ақылды басқарасың?</h3>
+                <p>
+                    15 өмірлік ситуация. Әр шешімің маңызды.
+                    Қаржылық сауаттылық деңгейіңді анықта!
+                </p>
+
+                <div style="display:flex;gap:15px;flex-wrap:wrap;margin:20px 0;">
+                    <span>📝 15 сұрақ</span>
+                    <span>⏱️ 5–7 минут</span>
+                    <span>🏆 100 балл</span>
+                </div>
+
+                <button type="button" class="primary-button" id="startFinanceTest">
+                    Челленджді бастау →
+                </button>
+            </div>
+
+            <div id="financeTestArea" class="finance-test-hidden">
+                <div class="finance-test-progress">
+                    <div class="progress-info">
+                        <strong id="financeQuestionNumber">1 / 15</strong>
+                        <span id="financeProgressText">7%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="financeTestProgress" style="width:7%;"></div>
+                    </div>
+                </div>
+
+                <span id="financeCategory" class="goal-icon">💰 Student Life</span>
+                <h3 id="financeQuestion" class="finance-question"></h3>
+                <div id="financeAnswers" class="finance-answers"></div>
+
+                <div id="financeExplanation"
+                     style="display:none;padding:15px;margin:15px 0;border-radius:12px;background:#f2f8f3;">
+                </div>
+
+                <button type="button"
+                        class="primary-button full-button finance-test-button"
+                        id="nextFinanceQuestion" disabled>
+                    Жауапты тексеру →
+                </button>
+            </div>
+
+            <div id="financeTestResult" class="finance-test-result finance-test-hidden">
+                <h2>Челлендж аяқталды! 🎉</h2>
+                <div class="finance-score" id="financeScore">0 / 100</div>
+                <h3 id="financeLevel"></h3>
+                <p id="financeDescription"></p>
+                <h3 style="margin-top:25px;">Сенің қаржылық профилің</h3>
+                <ul id="financeRecommendations" class="finance-recommendations"></ul>
+
+                <button type="button"
+                        class="primary-button full-button"
+                        id="restartFinanceTest">
+                    Қайта тапсыру ↻
+                </button>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="assistant" class="content-card assistant-section">
+            <div class="assistant-header">
+                <div class="assistant-avatar">✧</div>
+                <div>
+                    <h2>QARZHYSANA AI</h2>
+                    <p><span class="online-dot"></span> Қаржылық көмекші</p>
+                </div>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="bot-message">
+                    Сәлем! 👋 Мен QARZHYSANA AI көмекшісімін.
+                    Қаржыңды басқаруға көмектесуге дайынмын!
+                    Маған кез келген сұрағыңды қоя аласың.
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Сұрағыңды жазыңыз...">
+                <button id="sendMessage">➤</button>
+            </div>
+        </section>
+
+        <!-- TRANSACTION MODAL -->
+        <dialog id="transactionDialog" class="transaction-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2>Жаңа транзакция</h2>
+                    <p>Қаржылық операцияны енгіз</p>
+                </div>
+                <button type="button" id="closeTransaction" class="close-modal">✕</button>
+            </div>
+
+            <form id="transactionForm">
+                <label for="transactionType">Операция түрі</label>
+                <select id="transactionType" required>
+                    <option value="income">Кіріс</option>
+                    <option value="expense">Шығыс</option>
+                </select>
+
+                <label for="transactionAmount">Сома (₸)</label>
+                <input type="number" id="transactionAmount" placeholder="Мысалы: 15000" min="1" required>
+
+                <label for="transactionCategory">Санат</label>
+                <select id="transactionCategory" required>
+                    <option value="Тамақ">Тамақ</option>
+                    <option value="Көлік">Көлік</option>
+                    <option value="Оқу">Оқу</option>
+                    <option value="Киім">Киім</option>
+                    <option value="Демалыс">Демалыс</option>
+                    <option value="Стипендия">Стипендия</option>
+                    <option value="Жалақы">Жалақы</option>
+                    <option value="Басқа">Басқа</option>
+                </select>
+
+                <label for="transactionDate">Күні</label>
+                <input type="date" id="transactionDate" required>
+
+                <label for="transactionNote">Түсініктеме</label>
+                <input type="text" id="transactionNote" placeholder="Мысалы: Айлық азық-түлік" maxlength="100">
+
+                <button type="submit" class="primary-button full-button">
+                    Транзакцияны сақтау
+                </button>
+            </form>
+        </dialog>
+
+        <footer>
+            <p>© 2026 QARZHYSANA · Орынбасар және Медеу</p>
+            <p>Student Finance Platform</p>
+        </footer>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+<!-- NEW FINANCIAL CHALLENGE -->
+<script>
+(() => {
+    const questions = [
+        {
+            category: "💰 STUDENT LIFE",
+            question: "Сенің айлық стипендияң 60 000 ₸. Айдың ортасында 35 000 ₸ жұмсап қойдың. Алда тағы екі апта бар. Қандай шешім қабылдайсың?",
+            answers: [
+                "Қалған ақшаны қалағанымша жұмсаймын",
+                "25 000 ₸-ге бюджет құрып, қажетті шығындарды бірінші орынға қоямын",
+                "Достарымнан қарыз аламын",
+                "Барлық ақшаны жинаққа саламын"
+            ],
+            correct: 1,
+            explanation: "Қалған қаражатты уақытқа бөліп, тамақ, көлік және басқа қажеттіліктерді жоспарлау керек."
+        },
+        {
+            category: "🛍️ MONEY TRAPS",
+            question: "Телефонның бағасы 300 000 ₸. Дүкен оны 12 айға ай сайын 25 000 ₸ төлеуді ұсынады. Не істеу керек?",
+            answers: [
+                "Бірден келісу керек",
+                "Ай сайынғы төлем аз болғандықтан тиімді деп санау керек",
+                "Жалпы төлемді, қосымша комиссияларды және шарттарды тексеру керек",
+                "Тек алғашқы төлемге қарау керек"
+            ],
+            correct: 2,
+            explanation: "Ай сайынғы төлемге ғана қарама. Жалпы құнын, комиссиясын және шарттарын тексеру маңызды."
+        },
+        {
+            category: "📊 BUDGET",
+            question: "Сен айына 120 000 ₸ табасың. Міндетті шығындарың 70 000 ₸. 20 000 ₸ жинағың келеді. Қанша ақшаң еркін шығынға қалады?",
+            answers: ["20 000 ₸", "30 000 ₸", "50 000 ₸", "70 000 ₸"],
+            correct: 1,
+            explanation: "120 000 - 70 000 - 20 000 = 30 000 ₸."
+        },
+        {
+            category: "🚨 DIGITAL SECURITY",
+            question: "Саған банк қызметкерімін деген адам хабарласып, SMS-кодты сұрады. Не істейсің?",
+            answers: [
+                "Кодты жіберемін",
+                "Картаның барлық деректерін айтамын",
+                "Әңгімені тоқтатып, банкке ресми нөмірі арқылы өзім хабарласамын",
+                "Досыма кодты жіберемін"
+            ],
+            correct: 2,
+            explanation: "SMS-код пен құпиясөзді ешкімге берме. Күмәнді қоңырауды тоқтатып, банкпен ресми арна арқылы байланыс."
+        },
+        {
+            category: "📈 INFLATION",
+            question: "Былтыр 10 000 ₸-ге 10 тауар алатын едің. Биыл дәл сол тауарлар 12 000 ₸ болды. Бұл нені білдіреді?",
+            answers: [
+                "Ақшаның сатып алу қабілеті төмендеді",
+                "Ақшаның құны өсті",
+                "Тауарлар тегін болды",
+                "Табыс автоматты түрде өсті"
+            ],
+            correct: 0,
+            explanation: "Баға өскенде бірдей ақшаға бұрынғыдан аз тауар сатып аласың. Бұл инфляцияның әсері."
+        },
+        {
+            category: "💳 CREDIT",
+            question: "Сен несие алуды ойлап жүрсің. Ең алдымен қай көрсеткіштерге қарауың керек?",
+            answers: [
+                "Тек жарнамаға",
+                "Тек ай сайынғы төлемге",
+                "Жылдық тиімді сыйақы мөлшерлемесіне, жалпы қайтарылатын сомаға және шарттарға",
+                "Басқа адамдардың пікіріне ғана"
+            ],
+            correct: 2,
+            explanation: "Несие құнын түсіну үшін пайызды, комиссияны, төлем кестесін және жалпы қайтарылатын соманы салыстыру қажет."
+        },
+        {
+            category: "🎯 SAVINGS",
+            question: "Сен 6 айда 120 000 ₸ жинағың келеді. Ай сайын қанша ақша жинауың керек?",
+            answers: ["10 000 ₸", "15 000 ₸", "20 000 ₸", "30 000 ₸"],
+            correct: 2,
+            explanation: "120 000 ÷ 6 = 20 000 ₸. Нақты мерзім мен соманы белгілеу жинақ мақсатына жетуге көмектеседі."
+        },
+        {
+            category: "📱 ONLINE SHOPPING",
+            question: "Әлеуметтік желіде бренд аяқ киім 80% жеңілдікпен ұсынылды. Сайт белгісіз, төлемді бірден аударуды сұрайды. Не істейсің?",
+            answers: [
+                "Ақшаны бірден жіберемін",
+                "Сатушыны, сайтты және төлем қауіпсіздігін тексеремін",
+                "Карта деректерін жіберемін",
+                "Жеңілдікті жіберіп алмау үшін асығамын"
+            ],
+            correct: 1,
+            explanation: "Шынайы емес жеңілдіктер мен белгісіз сатушылар алаяқтық қаупін тудыруы мүмкін. Сатушыны тексер."
+        },
+        {
+            category: "🧠 SMART DECISION",
+            question: "Сен жаңа кроссовка алғың келеді, бірақ ескі аяқ киімің әлі жақсы. Ал ақшаң шектеулі. Қай шешім тиімді?",
+            answers: [
+                "Несиеге жаңа кроссовка алу",
+                "Басқаларда бар болғандықтан сатып алу",
+                "Сатып алуды кейінге қалдырып, қажетті шығындарды бірінші орынға қою",
+                "Барлық жинақты жұмсау"
+            ],
+            correct: 2,
+            explanation: "Қалауды қажеттіліктен ажыратып, қаржылық жағдайды ескеру — саналы шешім."
+        },
+        {
+            category: "🏦 BANKING",
+            question: "Банк депозитіне ақша салғанда қай нәрсені тексеру маңызды?",
+            answers: [
+                "Тек банк логотипін",
+                "Сыйақы мөлшерлемесін, мерзімін, ақша алу шарттарын және кепілдік талаптарын",
+                "Тек жарнамасын",
+                "Банк қосымшасының түсін"
+            ],
+            correct: 1,
+            explanation: "Депозиттің шарттарын, пайыз есептеу тәртібін және ақшаны мерзімінен бұрын алу талаптарын түсіну қажет."
+        },
+        {
+            category: "⚠️ FINANCIAL SCAM",
+            question: "Бір адам саған: «100 000 ₸ сал, бір аптада 200 000 ₸ қылып қайтарамын» дейді. Не істейсің?",
+            answers: [
+                "Барлық жинағымды саламын",
+                "Таныстарыма да ұсынамын",
+                "Кепілді жоғары табысқа сенбеймін, ұсынысты тексеріп, ақша аудармаймын",
+                "Қарыз алып саламын"
+            ],
+            correct: 2,
+            explanation: "Қысқа уақытта кепілді жоғары табыс уәде ету — алаяқтықтың жиі кездесетін белгісі."
+        },
+        {
+            category: "📊 FINANCIAL PLANNING",
+            question: "Айлық кірісің 150 000 ₸. Шығының 100 000 ₸. Жинақ үлесі табыстың қанша пайызын құрайды?",
+            answers: ["20%", "25%", "33,3%", "50%"],
+            correct: 2,
+            explanation: "Қалған ақша 50 000 ₸. 50 000 ÷ 150 000 × 100 = 33,3%."
+        },
+        {
+            category: "💸 DEBT",
+            question: "Сенің екі қарызың бар: біреуінің пайызы жоғары, екіншісінікі төмен. Қарызды азайтуда нені ескеру керек?",
+            answers: [
+                "Ең үлкен соманы ғана төлеу",
+                "Міндетті төлемдерді уақытында төлеп, қосымша қаражатты жоғары пайызды қарызды азайтуға бағыттау",
+                "Екеуін де елемеу",
+                "Үшінші қарыз алу"
+            ],
+            correct: 1,
+            explanation: "Міндетті төлемдерді сақтап, жоғары пайызды қарызды ертерек азайту жалпы пайыз шығынын төмендетуі мүмкін."
+        },
+        {
+            category: "🌍 FUTURE MONEY",
+            question: "Сен 1 жыл бойы ай сайын 15 000 ₸ жинайсың. Пайызды есептемегенде, жыл соңында қанша ақша жиналады?",
+            answers: ["120 000 ₸", "150 000 ₸", "180 000 ₸", "200 000 ₸"],
+            correct: 2,
+            explanation: "15 000 × 12 = 180 000 ₸. Тұрақты жинақ үлкен қаржылық мақсатқа жетуге көмектеседі."
+        },
+        {
+            category: "🏆 FINAL CHALLENGE",
+            question: "Сен күтпеген жерден 100 000 ₸ алдың. Ең саналы шешім қайсы?",
+            answers: [
+                "Барлығын ойын-сауыққа жұмсау",
+                "Бірден барлық ақшаны тәуекелі жоғары ұсынысқа салу",
+                "Қажеттіліктерді бағалап, бір бөлігін резервке, бір бөлігін мақсатқа бөліп жоспарлау",
+                "Барлығын достарға тарату"
+            ],
+            correct: 2,
+            explanation: "Қаражатты мақсаттарға бөліп, алдымен қажеттіліктер мен қауіпсіздік қорын ойлау маңызды."
+        }
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    const intro = $("financeTestIntro");
+    const area = $("financeTestArea");
+    const result = $("financeTestResult");
+    const startButton = $("startFinanceTest");
+    const nextButton = $("nextFinanceQuestion");
+    const restartButton = $("restartFinanceTest");
+
+    if (!intro || !area || !result || !startButton || !nextButton || !restartButton) return;
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let checkedAnswer = false;
+
+    function startTest() {
+        currentQuestion = 0;
+        score = 0;
+        selectedAnswer = null;
+        checkedAnswer = false;
+
+        intro.classList.add("finance-test-hidden");
+        result.classList.add("finance-test-hidden");
+        area.classList.remove("finance-test-hidden");
+
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = questions[currentQuestion];
+        const progress = Math.round(((currentQuestion + 1) / questions.length) * 100);
+
+        selectedAnswer = null;
+        checkedAnswer = false;
+
+        $("financeQuestionNumber").textContent =
+            `${currentQuestion + 1} / ${questions.length}`;
+
+        $("financeProgressText").textContent = `${progress}%`;
+        $("financeTestProgress").style.width = `${progress}%`;
+
+        $("financeCategory").textContent = q.category;
+        $("financeQuestion").textContent = q.question;
+
+        $("financeExplanation").style.display = "none";
+        $("financeExplanation").textContent = "";
+
+        const answers = $("financeAnswers");
+        answers.innerHTML = "";
+
+        q.answers.forEach((answer, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "finance-answer";
+            button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+
+            button.addEventListener("click", () => {
+                if (checkedAnswer) return;
+
+                selectedAnswer = index;
+
+                answers.querySelectorAll("button").forEach(item => {
+                    item.classList.remove("selected");
+                });
+
+                button.classList.add("selected");
+                nextButton.disabled = false;
+            });
+
+            answers.appendChild(button);
+        });
+
+        nextButton.disabled = true;
+        nextButton.textContent = "Жауапты тексеру →";
+    }
+
+    function checkAnswer() {
+        if (selectedAnswer === null) return;
+
+        const q = questions[currentQuestion];
+        const buttons = $("financeAnswers").querySelectorAll("button");
+
+        checkedAnswer = true;
+
+        if (selectedAnswer === q.correct) {
+            score++;
+        }
+
+        buttons.forEach((button, index) => {
+            button.disabled = true;
+
+            if (index === q.correct) {
+                button.style.border = "2px solid #16a34a";
+                button.style.background = "#eaf8ee";
+            } else if (index === selectedAnswer) {
+                button.style.border = "2px solid #dc2626";
+                button.style.background = "#fff0f0";
+            }
+        });
+
+        const explanation = $("financeExplanation");
+        explanation.style.display = "block";
+        explanation.style.background =
+            selectedAnswer === q.correct ? "#eaf8ee" : "#fff0f0";
+
+        explanation.textContent =
+            (selectedAnswer === q.correct ? "✅ Дұрыс жауап! " : "❌ Бұл жолы қате. ") +
+            q.explanation;
+
+        nextButton.textContent =
+            currentQuestion === questions.length - 1
+                ? "Нәтижені көру →"
+                : "Келесі сұрақ →";
+    }
+
+    function showResult() {
+        area.classList.add("finance-test-hidden");
+        result.classList.remove("finance-test-hidden");
+
+        const percentage = Math.round(score / questions.length * 100);
+
+        $("financeScore").textContent = `${percentage} / 100`;
+
+        let level;
+        let description;
+        let recommendations;
+
+        if (percentage >= 80) {
+            level = "🏆 FINANCE MASTER";
+            description = "Керемет! Сен қаржылық жағдайларды жақсы талдап, саналы шешім қабылдай аласың.";
+            recommendations = [
+                "Бюджет жүргізуді тұрақты әдетке айналдыр.",
+                "Қаржылық резерв пен ұзақ мерзімді мақсаттарды жоспарла.",
+                "Қаржылық қауіпсіздік туралы біліміңді жетілдір."
+            ];
+        } else if (percentage >= 60) {
+            level = "💡 SMART STUDENT";
+            description = "Жақсы нәтиже! Сенің қаржылық білімің қалыптасқан, бірақ кейбір тақырыптарды дамытуға болады.";
+            recommendations = [
+                "Несие мен пайыздық мөлшерлемелерді салыстыруды үйрен.",
+                "Инфляцияның жинаққа әсерін түсін.",
+                "Күнделікті шығындарыңды бақыла."
+            ];
+        } else if (percentage >= 40) {
+            level = "📚 MONEY LEARNER";
+            description = "Жақсы бастама! Қаржылық шешім қабылдау дағдыңды әлі де дамыту керек.";
+            recommendations = [
+                "Айлық бюджет жасауды үйрен.",
+                "Рассрочка мен несиенің айырмашылығын зертте.",
+                "Интернет-алаяқтықтан қорғану ережелерін қайтала."
+            ];
+        } else {
+            level = "🌱 BEGINNER";
+            description = "Бұл тек бастамасы! Қаржылық сауаттылықты үйрену арқылы ақшаңды жақсырақ басқара аласың.";
+            recommendations = [
+                "Кіріс пен шығысты есептеуден баста.",
+                "Қажеттілік пен қалауды ажырат.",
+                "Жинақ мақсатын белгіле.",
+                "Қаржылық қауіпсіздік ережелерін үйрен."
+            ];
+        }
+
+        $("financeLevel").textContent = level;
+        $("financeDescription").textContent = description;
+
+        const list = $("financeRecommendations");
+        list.innerHTML = "";
+
+        recommendations.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+        });
+    }
+
+    startButton.addEventListener("click", startTest);
+    restartButton.addEventListener("click", startTest);
+
+    nextButton.addEventListener("click", () => {
+        if (!checkedAnswer) {
+            checkAnswer();
+            return;
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    });
+})();
+</script>
+
+</body>
+</html>
